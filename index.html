@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>给你的爱心</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+  background:#000;
+  font-family:system-ui, sans-serif;
+}
+/* 爱心容器 */
+.heart-container{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+}
+.heart{
+  position:absolute;
+  color:#ff4777;
+  font-size:24px;
+  animation: fall linear infinite;
+  opacity:0.7;
+}
+@keyframes fall{
+  0%{
+    transform:translateY(-30px) rotate(0deg);
+    opacity:0;
+  }
+  10%{opacity:0.8;}
+  90%{opacity:0.7;}
+  100%{
+    transform:translateY(100vh) rotate(360deg);
+    opacity:0;
+  }
+}
+/* 中间内容区域 */
+.box{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  z-index:10;
+}
+.box img{
+  width:220px;
+  max-width:70vw;
+  border-radius:16px;
+  box-shadow:0 0 25px #ff477780;
+  display:block;
+  margin:0 auto 20px;
+}
+.box p{
+  color:#ffc8d6;
+  font-size:22px;
+  margin:10px 0;
+  text-shadow:0 0 8px #ff4777;
+  font-weight:bold;
+}
+</style>
+</head>
+<body>
+<div class="heart-container" id="heartBox"></div>
+
+<div class="box">
+  <!-- ==========【在这里替换图片】==========
+  把 src=""C:\Users\宋懿航\Desktop\爱心代码\微信图片_20261128212238_19_17.jpg"" 换成你的图片地址
+  如果你传到 GitHub，就填图片对应的链接
+  -->
+  <img src="C:\Users\宋懿航\Desktop\爱心代码\微信图片_20261128212238_19_17.jpg" alt="照片">
+  <p>我爱你</p>
+  <p>我会陪着你</p>
+  <p>相信你</p>
+</div>
+
+<script>
+const heartBox = document.getElementById('heartBox');
+// 爱心数量，想要更多就调大，比如120
+const count = 80;
+for(let i=0;i<count;i++){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.innerHTML = '♥';
+  // 随机位置、大小、下落速度
+  h.style.left = Math.random()*100 + '%';
+  h.style.fontSize = (14 + Math.random()*22)+'px';
+  h.style.animationDuration = (3 + Math.random()*5)+'s';
+  h.style.animationDelay = Math.random()*5+'s';
+  heartBox.appendChild(h);
+}
+</script>
+</body>
+</html>
